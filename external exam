@@ -1,0 +1,40 @@
+#!/bin/bash
+
+# ------------------------------
+# Variables (change these)
+# ------------------------------
+PROJECT_DIR="path/to/student-feedback"
+GITHUB_USERNAME="your-username"
+REPO_NAME="student-feedback"
+CLONE_DIR="path/to/clone-folder"
+
+# ------------------------------
+# Step 1: Go to project folder
+# ------------------------------
+cd "$PROJECT_DIR" || { echo "Project folder not found"; exit 1; }
+
+# ------------------------------
+# Step 2: Initialize git and commit
+# ------------------------------
+git init
+git add .
+git commit -m "Completed student feedback project"
+
+# ------------------------------
+# Step 3: Add GitHub remote
+# ------------------------------
+git remote add origin https://github.com/$GITHUB_USERNAME/$REPO_NAME.git
+
+# ------------------------------
+# Step 4: Push to GitHub
+# ------------------------------
+git branch -M main
+git push -u origin main
+
+# ------------------------------
+# Step 5: Clone repository to verify
+# ------------------------------
+cd "$(dirname "$CLONE_DIR")" || exit 1
+git clone https://github.com/$GITHUB_USERNAME/$REPO_NAME.git "$CLONE_DIR"
+
+echo "Project pushed and cloned successfully."
